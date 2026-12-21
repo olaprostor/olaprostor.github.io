@@ -116,7 +116,10 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
 .nav__meni a + a,
 .nav__meni a + button { border-top: 1px solid var(--line-nav); }
 
-.prose p + p { margin-top: 1.6em; }
+.prose > * + * { margin-top: 1.6em; }
+.list { padding-left: 1.25em; list-style: disc; }
+.list li + li { margin-top: 0.5em; }
+.list li::marker { color: var(--head); }
 
 
 .nav {
@@ -145,8 +148,10 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
   font-size: 13px;
   font-weight: 500;
 }
-@media (max-width: 809px) {
-  html { scroll-padding-top: 120px; } }
+html { scroll-padding-top: 112.5px; }
+@media (min-width: 810px) {
+  html { scroll-padding-top: 79.5px; }
+}
 
 
 .hero { display: flex; flex-direction: column; gap: 20px; padding: 36px 20px 47px; }
@@ -180,8 +185,18 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
 .prices { padding: 52px 28px 57px; }
 .prices__info { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 760px; }
 
+.cene { width: 100%; border-collapse: collapse; }
+.cene caption { padding-bottom: 8px; color: var(--head-2); font-weight: 600; text-align: left; }
+.cene th, .cene td { padding: 12px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.cene thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .cene tbody th { font-weight: 600; }
+.cene td { text-align: right; white-space: nowrap; font-family: var(--serif); font-size: 22px; line-height: 1.2; color: var(--head); }
+.cene .sub { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; line-height: 1.4; }
+.cene th:first-child, .cene td:last-child { padding-inline: 0 8px; }
+.cene td:last-child { padding-inline: 8px 0; }
 
-.contact { display: flex; flex-direction: column; gap: 24px; padding: 47px 20px; background: var(--green); color: var(--cream); }
+
+.contact { display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: 47px 20px; background: var(--green); color: var(--cream);
+  min-height: calc(100vh - 112px); min-height: calc(100svh - 112px); }
 .frame--map { width: 100%; aspect-ratio: 350 / 280; display: block; border: 0; }
 .contact__text { display: flex; flex-direction: column; gap: 14px; }
 .contact .eyebrow { color: var(--cream); }
@@ -204,15 +219,17 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
   .frame--idea { flex: 0 1 360px; width: auto; }
   .idea__text { flex: 1; max-width: 760px; }
 
-  .rooms { padding: 39px 40px 33px; scroll-margin-top: 80px; }   .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 14px; }
+  .rooms { padding: 39px 40px 33px; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 14px; }
 
   .points { gap: 22px; padding: 68px 40px; }
   .points h2 { max-width: 760px; }
   .points__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 14px 48px; }
   .point { padding: 13px 0 15px; }
 
-  .prices { padding: 78px 56px; scroll-margin-top: 80px; } 
-  .contact { flex-direction: row; align-items: flex-start; gap: 56px; padding: 73px 56px; }
+  .prices { padding: 78px 56px; }
+
+  .contact { flex-direction: row; align-items: center; gap: 56px; padding: 73px 56px; min-height: calc(100vh - 79px); min-height: calc(100svh - 79px); }
   .contact__text { flex: 0 1 45%; min-width: 0; }
   .frame--map { flex: 0 1 55%; min-width: 0; width: auto; aspect-ratio: 544 / 360; }
   }
