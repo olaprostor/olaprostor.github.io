@@ -33,6 +33,7 @@
       "addressLocality": "Beograd",
       "addressCountry": "RS"
     },
+    "geo": { "@type": "GeoCoordinates", "latitude": 44.8081421, "longitude": 20.4278859 },
     "sameAs": "https://www.instagram.com/prostornasat/"
   }
   </script>
@@ -40,14 +41,27 @@
   <link rel="preload" href="./assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+
+<!-- Gornja traka: ostaje na vrhu; logo (link na vrh), linkovi Početna, Prostor, Cenovnik i Kontakt (na telefonu u drugom redu), dugme. -->
 <header class="nav">
-  <span class="nav__logo">OLA prostor</span>
+  <a class="nav__logo" href="#vrh">OLA prostor</a>
   <nav class="nav__links">
+    <a href="#vrh">Početna</a>
     <a href="#prostor">Prostor</a>
     <a href="#cenovnik">Cenovnik</a>
     <a href="#kontakt">Kontakt</a>
   </nav>
-  <a class="btn btn--nav" href="#kontakt">Kontakt telefon<br>0653351315</a>
+  <!-- Dugme "Kontakt telefon" otvara mali meni sa izborom (poziv, Viber, WhatsApp, kopiranje). Meni je sakriven (hidden) i bez
+       skripte; tada je dugme običan link na #kontakt. -->
+  <div class="nav__kontakt">
+    <a class="btn btn--nav" href="#kontakt">Kontakt telefon<br>0653351315</a>
+    <div class="nav__meni" id="kontakt-meni" hidden>
+      <a href="tel:+381653351315">Pozovi</a>
+      <a href="viber://chat?number=%2B381653351315">Viber poruka</a>
+      <a href="https://wa.me/381653351315" target="_blank" rel="noopener">WhatsApp poruka</a>
+      <button type="button" data-kopiraj>Kopiraj broj</button>
+    </div>
+  </div>
 </header>
 
 <main>
@@ -145,7 +159,7 @@
     <p class="eyebrow">Izdavanje prostora</p>
     <h2>Cenovnik</h2>
     <div class="prose">
-      <p><strong>Cene važe za 60 minuta boravka u sobi.</strong><br><strong>790 dinara po satu</strong><br><b>Jedan dan nedeljno (svaki ponedeljak je samo vaša soba) 110e</b><br><b>Dva dana nedeljno (svaki utorak i cetvrtak je samo vaša soba) 200e</b></p>
+      <p><strong>Cene važe za 60 minuta boravka u sobi.</strong><br><strong>790 dinara po satu</strong><br><b>Jedan dan nedeljno (svaki ponedeljak je samo vaša soba) 110e</b><br><b>Dva dana nedeljno (svaki utorak i četvrtak je samo vaša soba) 200e</b></p>
       <p>Otkazivanje ili pomeranje termina je besplatno ako se javite najmanje <strong>24&nbsp;sata ranije</strong>.<br>Ako otkažete kasnije od 24 sata pre početka, termin se naplaćuje u punom iznosu.</p>
       <p>*Imate li dodatno pitanje ili poseban zahtev, javite nam se pre nego što rezervišete termin.</p>
     </div>
@@ -158,29 +172,40 @@
     <p class="eyebrow">Kontakt</p>
     <h2>Pronađite <span><b>OLA prostor</b></span></h2>
     <ul class="contact__list">
-      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Bulevar+Arsenija+%C4%8Carnojevi%C4%87a+33,+Novi+Beograd" target="_blank" rel="noopener">Adresa · &nbsp;Bulevar Arsenija Čarnojevića 33</a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=44.8081421,20.4278859" target="_blank" rel="noopener">Adresa · &nbsp;Bulevar Arsenija Čarnojevića 33</a></li>
       <li><a href="mailto:olaprostornbg@gmail.com">Email · <span><b>olaprostornbg@gmail.com</b></span></a></li>
       <li><a href="tel:0653351315">Telefon · <span><b>065/335-13-15</b></span></a></li>
       <li><a href="https://www.instagram.com/prostornasat/" target="_blank" rel="noopener">Instagram · <span><b>@prostornasat</b></span></a></li>
     </ul>
   </div>
-  <iframe class="frame--map" style="border:0" src="https://maps.google.com/maps?q=Bulevar+Arsenija+%C4%8Carnojevi%C4%87a+33,+Novi+Beograd&amp;z=16&amp;output=embed" title="Mapa: Bulevar Arsenija Čarnojevića 33, Novi Beograd" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <iframe class="frame--map" style="border:0" src="https://maps.google.com/maps?q=44.8081421,20.4278859+(Bulevar+Arsenija+%C4%8Carnojevi%C4%87a+33)&amp;z=16&amp;output=embed" title="Mapa: Bulevar Arsenija Čarnojevića 33, Novi Beograd" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </section>
 
 </main>
 
-<!-- Dugme "Kontakt telefon": kopira broj i spušta na Kontakt. Bez skripte radi kao običan link na #kontakt. -->
+<!-- Dugme "Kontakt telefon": otvara/zatvara meni sa izborom; zatvara se na Escape, klik van menija, izlazak fokusa i posle izbora.
+     "Kopiraj broj" kopira i javlja "Broj je kopiran". Bez skripte radi kao običan link na #kontakt. -->
 <script>
 (() => {
-  const btn = document.querySelector(".btn--nav");
-  btn.addEventListener("click", async e => {
+  const btn = document.querySelector(".btn--nav"), menu = document.getElementById("kontakt-meni"), box = btn.parentElement;
+  const open = o => { menu.hidden = !o; btn.setAttribute("aria-expanded", String(o)); };
+  btn.setAttribute("role", "button"); btn.setAttribute("aria-haspopup", "true"); btn.setAttribute("aria-controls", menu.id);
+  open(false);
+  btn.addEventListener("click", e => {
     e.preventDefault();
     if (document.documentElement.classList.contains("uredi-na")) return;  // u režimu uređivanja ne radi ništa
-    let copied = false;
-    try { await navigator.clipboard.writeText("0653351315"); copied = true; }
-    catch (err) { console.error("Broj nije kopiran", err); }
-    document.getElementById("kontakt").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    if (!copied) return;
+    open(menu.hidden);
+  });
+  btn.addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); btn.click(); } });  // link kao dugme: i razmak
+  document.addEventListener("click", e => { if (!box.contains(e.target)) open(false); });
+  box.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { open(false); btn.focus(); } });
+  box.addEventListener("focusout", e => { if (e.relatedTarget && !box.contains(e.relatedTarget)) open(false); });
+  menu.addEventListener("click", async e => {
+    if (!e.target.closest("a, button")) return;
+    open(false);
+    if (!e.target.closest("[data-kopiraj]")) return;
+    try { await navigator.clipboard.writeText("0653351315"); }
+    catch (err) { console.error("Broj nije kopiran", err); return; }
     const t = document.createElement("div");
     t.setAttribute("role", "status"); t.className = "toast"; t.textContent = "Broj je kopiran";
     document.body.append(t);
