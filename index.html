@@ -231,6 +231,33 @@
     setTimeout(() => t.remove(), 2000);
   });
 })();
+
+// Linkovi u gornjoj traci prate stranu: trenutni odeljak dobija aria-current="true". Trenutni je odeljak koji zauzima liniju tik ispod trake;
+// Ideja je deo Početne, tačke 01-04 su deo Prostora, na dnu strane je trenutan Kontakt. Bez skripte ništa nije označeno.
+(() => {
+  const root = document.documentElement, nav = document.querySelector(".nav");
+  const links = [...document.querySelectorAll(".nav__links a")];
+  const ids = ["prostor", "cenovnik", "kontakt"];  // redom na strani; ispred prvog je Početna (#top)
+  let cekaj = false;
+  const update = () => {
+    cekaj = false;
+    let cur = null;
+    if (!root.classList.contains("uredi-na")) {  // u režimu uređivanja nema oznake
+      const line = nav.getBoundingClientRect().bottom + 2;
+      let id = "top";
+      for (const s of ids) if (document.getElementById(s).getBoundingClientRect().top <= line) id = s;
+      if (innerHeight + scrollY >= root.scrollHeight - 2) id = "kontakt";  // kratak Kontakt na dnu
+      cur = links.find(a => a.getAttribute("href") === "#" + id);
+    }
+    for (const a of links) a === cur ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+  };
+  const zakazi = () => { if (!cekaj) { cekaj = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", zakazi, { passive: true });
+  addEventListener("resize", zakazi);
+  addEventListener("load", zakazi);
+  new MutationObserver(zakazi).observe(root, { attributes: true, attributeFilter: ["class"] });
+  update();
+})();
 </script>
 
 <div class="kolacici" role="region" aria-label="Obaveštenje o kolačićima" hidden>
