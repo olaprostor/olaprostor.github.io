@@ -44,6 +44,7 @@
   <span class="nav__logo">OLA prostor</span>
   <nav class="nav__links">
     <a href="#prostor">Prostor</a>
+    <a href="#cenovnik">Cenovnik</a>
     <a href="#kontakt">Kontakt</a>
   </nav>
   <a class="btn btn--nav" href="#kontakt">Kontakt telefon<br>0653351315</a>
@@ -139,7 +140,7 @@
 </section>
 
 <!-- 5. Cenovnik: oznaka, naslov, uslovi i cene. -->
-<section class="prices">
+<section class="prices" id="cenovnik">
   <div class="prices__info">
     <p class="eyebrow">Izdavanje prostora</p>
     <h2>Cenovnik</h2>
@@ -188,5 +189,22 @@
 })();
 </script>
 
+<div class="kolacici" role="region" aria-label="Obaveštenje o kolačićima" hidden>
+  <p>Koristimo Google kolačiće za merenje poseta i reklame.</p>
+  <button class="btn" type="button">U redu</button>
+</div>
+<script>
+  (function () {
+    var bar = document.querySelector('.kolacici');
+    try {
+      if (localStorage.getItem('kolacici-ok')) return;
+    } catch (e) { console.error('Kolačići: čitanje izbora nije uspelo', e); }
+    bar.hidden = false;
+    bar.querySelector('button').addEventListener('click', function () {
+      bar.hidden = true;
+      try { localStorage.setItem('kolacici-ok', '1'); } catch (e) { console.error('Kolačići: upis izbora nije uspeo', e); }
+    });
+  })();
+</script>
 </body>
 </html>

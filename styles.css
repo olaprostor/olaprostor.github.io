@@ -113,13 +113,26 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
-  padding: 8px 20px;
+  flex-wrap: wrap;
+  padding: 8px 20px 4px;
   background: var(--cream);
   border-bottom: 1px solid var(--line-nav);
 }
 .nav__logo { font-size: 16px; }
-.nav__links { display: none; }
+.nav__links { order: 3; flex: 0 0 100%; margin-top: 4px; display: flex; justify-content: center; gap: 6px; }
+.nav__links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--head-2);
+  font-size: 13px;
+  font-weight: 500;
+}
+@media (max-width: 809px) {
+  html { scroll-padding-top: 120px; } }
 
 
 .hero { display: flex; flex-direction: column; gap: 20px; padding: 36px 20px 47px; }
@@ -163,19 +176,8 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
 .contact__list a { display: flex; align-items: center; min-height: 44px; line-height: 1.25; white-space: pre-wrap; } 
 
 @media (min-width: 810px) {
-  .nav { height: 80px; padding: 8px 56px; }
-      .nav__links { display: flex; gap: 6px; }
-  .nav__links a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0 10px;
-    color: var(--head-2);
-    font-size: 13px;
-    font-weight: 500;
-  }
+  .nav { flex-wrap: nowrap; height: 80px; padding: 8px 56px; }
+  .nav__links { order: 0; flex: none; margin-top: 0; }
 
   .hero { flex-direction: row; align-items: center; gap: 64px; padding: 55px 56px 62px; }
   .hero__text { flex: 1; gap: 12px; }
@@ -194,8 +196,7 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
   .points__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 14px 48px; }
   .point { padding: 13px 0 15px; }
 
-  .prices { padding: 78px 56px; }
-
+  .prices { padding: 78px 56px; scroll-margin-top: 80px; } 
   .contact { flex-direction: row; align-items: flex-start; gap: 56px; padding: 73px 56px; }
   .contact__text { flex: 0 1 45%; min-width: 0; }
   .frame--map { flex: 0 1 55%; min-width: 0; width: auto; aspect-ratio: 544 / 360; }
@@ -207,6 +208,14 @@ h2 { color: var(--head); font-size: 44px; line-height: 1.12; letter-spacing: -1p
 
 .toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 1001; padding: 10px 18px;
   border-radius: 6px; background: #3f5a45; color: #fff; font-size: 15px; line-height: 1.3; }
+
+.kolacici { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 1000; display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 8px 16px; max-width: 520px; padding: 10px 14px; border-radius: 6px; background: var(--cream);
+  border: 1px solid var(--line-nav); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15); color: var(--ink); font-size: 14px; line-height: 1.4; }
+.kolacici[hidden] { display: none; }
+.kolacici p { margin: 0; flex: 1 1 200px; }
+.kolacici .btn { margin-block: 0; }
+body:has(.kolacici:not([hidden])) .toast { bottom: 120px; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
