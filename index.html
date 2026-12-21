@@ -50,7 +50,7 @@
   <nav class="nav__links">
     <a href="#top">Početna</a>
     <a href="#prostor">Prostor</a>
-    <a href="#cenovnik">Cenovnik</a>
+    <a href="#cenovnik" data-goatcounter-click="klik-cenovnik">Cenovnik</a>
     <a href="#kontakt">Kontakt</a>
   </nav>
   <!-- Dugme "Kontakt telefon" otvara mali meni sa izborom (poziv, Viber, WhatsApp, kopiranje). Meni je sakriven (hidden) i bez
@@ -58,10 +58,10 @@
   <div class="nav__kontakt">
     <a class="btn btn--nav" href="#kontakt">Kontakt telefon<br>0653351315</a>
     <div class="nav__meni" id="kontakt-meni" hidden>
-      <a href="tel:+381653351315">Pozovi</a>
-      <a href="viber://chat?number=%2B381653351315">Viber poruka</a>
-      <a href="https://wa.me/381653351315" target="_blank" rel="noopener">WhatsApp poruka</a>
-      <button type="button" data-kopiraj>Kopiraj broj</button>
+      <a href="tel:+381653351315" data-goatcounter-click="klik-pozovi">Pozovi</a>
+      <a href="viber://chat?number=%2B381653351315" data-goatcounter-click="klik-viber">Viber poruka</a>
+      <a href="https://wa.me/381653351315" data-goatcounter-click="klik-whatsapp" target="_blank" rel="noopener">WhatsApp poruka</a>
+      <button type="button" data-kopiraj data-goatcounter-click="klik-kopiraj-broj">Kopiraj broj</button>
     </div>
   </div>
 </header>
@@ -71,7 +71,7 @@
 <!-- 1. Vrh strane: oznaka, veliki naslov, slogan, uvod; fotografija soba. -->
 <section class="hero">
   <div class="hero__text">
-    <p class="eyebrow"><span><b>Prostor za izdavanje psihoterapeutima i srodnim delatnostima</b></span></p>
+    <p class="eyebrow">Prostor za izdavanje psihoterapeutima i srodnim delatnostima</p>
     <h1>Iznajmljivanje prostora za psihoterapeute, Novi Beograd</h1>
     <p class="slogan">Kutak u kom gradska žurba utihne</p>
     <p class="lead">Ola je prostor namenjen za psihoterapeute, savetnike i ostale stručnjake pomagačkih zanimanja kojima je za rad potrebno tiho, toplo i brižljivo uređeno okruženje</p>
@@ -189,12 +189,12 @@
 <section class="contact" id="kontakt">
   <div class="contact__text">
     <p class="eyebrow">Kontakt</p>
-    <h2>Pronađite <span><b>OLA prostor</b></span></h2>
+    <h2>Pronađite OLA prostor</h2>
     <ul class="contact__list">
-      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=44.8081421,20.4278859" target="_blank" rel="noopener">Adresa · &nbsp;Bulevar Arsenija Čarnojevića 33</a></li>
-      <li><a href="mailto:olaprostornbg@gmail.com">Email · <span><b>olaprostornbg@gmail.com</b></span></a></li>
-      <li><a href="tel:0653351315">Telefon · <span><b>065/335-13-15</b></span></a></li>
-      <li><a href="https://www.instagram.com/prostornasat/" target="_blank" rel="noopener">Instagram · <span><b>@prostornasat</b></span></a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=44.8081421,20.4278859" data-goatcounter-click="klik-mapa" target="_blank" rel="noopener">Adresa · &nbsp;<strong>Bulevar Arsenija Čarnojevića 33</strong></a></li>
+      <li><a href="mailto:olaprostornbg@gmail.com" data-goatcounter-click="klik-email">Email · <strong>olaprostornbg@gmail.com</strong></a></li>
+      <li><a href="tel:0653351315" data-goatcounter-click="klik-telefon">Telefon · <strong>065/335-13-15</strong></a></li>
+      <li><a href="https://www.instagram.com/prostornasat/" data-goatcounter-click="klik-instagram" target="_blank" rel="noopener">Instagram · <strong>@prostornasat</strong></a></li>
     </ul>
   </div>
   <iframe class="frame--map" style="border:0" src="https://maps.google.com/maps?q=44.8081421,20.4278859+(Bulevar+Arsenija+%C4%8Carnojevi%C4%87a+33)&amp;z=16&amp;output=embed" title="Mapa: Bulevar Arsenija Čarnojevića 33, Novi Beograd" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -250,5 +250,6 @@
     });
   })();
 </script>
+<script data-goatcounter="https://ola0902.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

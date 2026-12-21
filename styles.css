@@ -187,9 +187,9 @@ html { scroll-padding-top: 112.5px; }
 
 .cene { width: 100%; border-collapse: collapse; }
 .cene caption { padding-bottom: 8px; color: var(--head-2); font-weight: 600; text-align: left; }
-.cene th, .cene td { padding: 12px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.cene thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .cene tbody th { font-weight: 600; }
-.cene td { text-align: right; white-space: nowrap; font-family: var(--serif); font-size: 22px; line-height: 1.2; color: var(--head); }
+.cene th, .cene td { padding: 12px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: baseline; }
+.cene thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .cene th { font-weight: 600; }
+.cene td { text-align: right; white-space: nowrap; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; color: var(--head); }
 .cene .sub { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; line-height: 1.4; }
 .cene th:first-child, .cene td:last-child { padding-inline: 0 8px; }
 .cene td:last-child { padding-inline: 8px 0; }
