@@ -50,7 +50,7 @@
   --senka: 0 1px 2px rgba(64, 60, 54, 0.06), 0 10px 28px -10px rgba(64, 60, 54, 0.28);
   --senka-foto: 0 18px 40px -22px rgba(64, 60, 54, 0.5);
 
-  --vrh: 116px;             --foot: 156px;          
+  --vrh: 116px;             --foot: 186px;          
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -169,6 +169,8 @@ html:not(.uredi-na) body::before { content: ""; position: fixed; inset: 0 0 auto
 .nav__logo { display: inline-flex; align-items: center; min-height: 44px; color: var(--green); font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1; white-space: nowrap; }
 .nav__ola { font-family: "Great Vibes", cursive; font-size: 1.65em; line-height: 1; margin-right: 0.18em; }
 @media (hover: hover) { .nav__logo:hover { text-decoration: none; } }
+.ola { font-family: var(--serif); font-weight: 400; letter-spacing: normal; line-height: 0; white-space: nowrap; }
+.ola .nav__ola { font-size: 1.45em; line-height: 0; margin-right: 0; } p .ola { color: var(--green); }
 .nav__links { order: 3; flex: 1 0 100%; display: flex; justify-content: space-between; margin: 2px 2px 0 -8px; }
 .nav__links a {
   display: inline-flex;
@@ -247,7 +249,7 @@ html:not(.uredi-na) body::before { content: ""; position: fixed; inset: 0 0 auto
 
 .podnozje { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: var(--foot); padding: 16px 20px;
   font-size: 14px; line-height: 1.25; }
-.podnozje__ime { color: var(--green); font-size: 18px; font-weight: 600; }
+.podnozje__ime { color: var(--green); font-size: 22px; }
 .podnozje a { display: inline-flex; align-items: center; min-height: 44px; }
 
 
@@ -315,6 +317,21 @@ html:not(.uredi-na) body::before { content: ""; position: fixed; inset: 0 0 auto
 .kolacici[hidden] { display: none; }
 .kolacici p { margin: 0; flex: 1 1 200px; }
 body:has(.kolacici:not([hidden])) .toast { bottom: 120px; }
+.kolacici a { padding: 14px 4px; color: var(--green); font-weight: 600; text-decoration: underline; }
+
+
+.strana-tekst { --vrh: 72px; } .tekst { padding: 20px 10px 8px; }
+.tekst__ploca { max-width: 680px; margin-inline: auto; padding: 28px 20px; border-radius: var(--r-m); background: var(--cream-2); }
+.tekst h1 { margin-bottom: 14px; }
+.tekst h2 { margin: 28px 0 8px; font-size: 24px; line-height: 1.2; letter-spacing: 0; }
+.tekst a { color: var(--green); text-decoration: underline; }
+@media (min-width: 810px) {
+  .strana-tekst { --vrh: 84px; }
+  .tekst { padding-top: 40px; }
+  .tekst__ploca { padding: 44px 48px; }
+}
+
+@media (max-width: 809px) { .contact h2 { line-height: 1.5; } }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
