@@ -44,9 +44,9 @@
 </head>
 <body>
 
-<!-- Gornja traka: ostaje na vrhu; logo (link na vrh), linkovi Početna, Prostor, Cenovnik i Kontakt (na telefonu u drugom redu), dugme. #top = vrh strane po HTML standardu, bez id-ja. -->
+<!-- Gornja traka (ostrvo odvojeno od ivica): ostaje na vrhu; logo (link na vrh), linkovi Početna, Prostor, Cenovnik i Kontakt (na telefonu u drugom redu), dugme. #top = vrh strane po HTML standardu, bez id-ja. -->
 <header class="nav">
-  <a class="nav__logo" href="#top">OLA prostor</a>
+  <a class="nav__logo" href="#top"><span class="nav__ola">Ola</span> prostor</a>
   <nav class="nav__links">
     <a href="#top">Početna</a>
     <a href="#prostor">Prostor</a>
@@ -125,38 +125,42 @@
       <h3>Soba 4</h3>
       <p>Prostorija je uređena i opremljena za individualne i partnerske terapijske susrete, uz poseban akcenat na udobnost, privatnost i prijatnu atmosferu</p>
     </article>
-    <article class="card">
+    <article class="card card--plain">
+      <span class="znak"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 9.5h12v3.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 10.5h1.2a2.4 2.4 0 0 1 0 4.8h-1.6"/><path d="M8.5 3.5c-.9 1.1.9 2.1 0 3.2M12.5 3.5c-.9 1.1.9 2.1 0 3.2"/><path d="M3.5 20.5h14"/></svg></span>
       <h3>Kuhinja i čekaonica</h3>
       <p>Korisnicima prostora na raspolaganju su i kuhinja, u kojoj mogu pripremiti kafu ili čaj i poslužiti se vodom, kao i prijatno uređena čekaonica u kojoj klijenti mogu udobno da sačekaju svoj termin</p>
     </article>
-    <article class="card">
+    <article class="card card--plain">
+      <span class="znak"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11z"/><path d="M9.3 15a2.7 2.7 0 0 0 2.7 2.7"/></svg></span>
       <h3>Toalet i kupatilo</h3>
       <p>Korisnicima prostora na raspolaganju su i toalet i kupatilo</p>
     </article>
   </div>
 </section>
 
-<!-- 4. Četiri stavke 01-04 u dve kolone: broj, naslov, rečenica (ako je ima). -->
+<!-- 4. Četiri stavke u svetloj ploči: ikonica, naslov, rečenica (ako je ima). -->
 <section class="points">
-  <h2>Prostor koji radi u vašu korist</h2>
-  <div class="points__grid">
-    <div class="point">
-      <p class="point__no">01</p>
-      <h3>Tišina i diskrecija usred centra Novog Beograda i blizina autoputa</h3>
-      <p>Tih i neupadljiv prostor&nbsp;&nbsp;sklonjen od gradske gužve</p>
-    </div>
-    <div class="point">
-      <p class="point__no">02</p>
-      <h3>Oprema i raspored koji prate vaš način rada</h3>
-    </div>
-    <div class="point">
-      <p class="point__no">03</p>
-      <h3>Lako zakazivanje</h3>
-      <p>Termin se rezerviše brzo, a terapeuti koji dolaze redovno imaju posebne povlastice</p>
-    </div>
-    <div class="point">
-      <p class="point__no">04</p>
-      <h3>Parking ispred zgrade</h3>
+  <div class="points__ploca">
+    <h2>Prostor koji radi u vašu korist</h2>
+    <div class="points__grid">
+      <div class="point">
+        <span class="znak"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span>
+        <h3>Tišina i diskrecija usred centra Novog Beograda i blizina autoputa</h3>
+        <p>Tih i neupadljiv prostor&nbsp;&nbsp;sklonjen od gradske gužve</p>
+      </div>
+      <div class="point">
+        <span class="znak"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12V8a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4"/><path d="M4 12a2 2 0 0 1 4 0v2h8v-2a2 2 0 0 1 4 0v5H4z"/><path d="M6 17v2M18 17v2"/></svg></span>
+        <h3>Oprema i raspored koji prate vaš način rada</h3>
+      </div>
+      <div class="point">
+        <span class="znak"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="M9.5 14.5l1.8 1.8 3.4-3.6"/></svg></span>
+        <h3>Lako zakazivanje</h3>
+        <p>Termin se rezerviše brzo, a terapeuti koji dolaze redovno imaju posebne povlastice</p>
+      </div>
+      <div class="point">
+        <span class="znak"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 16.5V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg></span>
+        <h3>Parking ispred zgrade</h3>
+      </div>
     </div>
   </div>
 </section>
@@ -185,22 +189,32 @@
   </div>
 </section>
 
-<!-- 6. Kontakt (zelena traka): oznaka, naslov, četiri reda; mapa. -->
+<!-- 6. Kontakt (zelena ploča): oznaka, naslov, četiri reda; mapa. Oznaka reda stoji iznad vrednosti, pa se tačka između njih (i) ne prikazuje. -->
 <section class="contact" id="kontakt">
+  <div class="contact__ploca">
   <div class="contact__text">
     <p class="eyebrow">Kontakt</p>
     <h2>Pronađite OLA prostor</h2>
+    <!-- Ikonice su izvan linkova: režim uređivanja menja samo tekst linka, pa ikonica ostaje i posle izmene. -->
     <ul class="contact__list">
-      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=44.8081421,20.4278859" data-goatcounter-click="klik-mapa" target="_blank" rel="noopener">Adresa · &nbsp;<strong>Bulevar Arsenija Čarnojevića 33</strong></a></li>
-      <li><a href="mailto:olaprostornbg@gmail.com" data-goatcounter-click="klik-email">Email · <strong>olaprostornbg@gmail.com</strong></a></li>
-      <li><a href="tel:0653351315" data-goatcounter-click="klik-telefon">Telefon · <strong>065/335-13-15</strong></a></li>
-      <li><a href="https://www.instagram.com/prostornasat/" data-goatcounter-click="klik-instagram" target="_blank" rel="noopener">Instagram · <strong>@prostornasat</strong></a></li>
+      <li><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg><a href="https://www.google.com/maps/search/?api=1&amp;query=44.8081421,20.4278859" data-goatcounter-click="klik-mapa" target="_blank" rel="noopener">Adresa<i> · &nbsp;</i><strong>Bulevar Arsenija Čarnojevića 33</strong></a></li>
+      <li><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg><a href="mailto:olaprostornbg@gmail.com" data-goatcounter-click="klik-email">Email<i> · </i><strong>olaprostornbg@gmail.com</strong></a></li>
+      <li><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h2.5l1.5 4.2-2.1 1.4a11.5 11.5 0 0 0 6 6l1.4-2.1 4.2 1.5V17a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 5 5.7a2 2 0 0 1 2-2.2z"/></svg><a href="tel:0653351315" data-goatcounter-click="klik-telefon">Telefon<i> · </i><strong>065/335-13-15</strong></a></li>
+      <li><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="ikona__tacka" cx="17.2" cy="6.8" r="0.9"/></svg><a href="https://www.instagram.com/prostornasat/" data-goatcounter-click="klik-instagram" target="_blank" rel="noopener">Instagram<i> · </i><strong>@prostornasat</strong></a></li>
     </ul>
   </div>
   <iframe class="frame--map" style="border:0" src="https://maps.google.com/maps?q=44.8081421,20.4278859+(Bulevar+Arsenija+%C4%8Carnojevi%C4%87a+33)&amp;z=16&amp;output=embed" title="Mapa: Bulevar Arsenija Čarnojevića 33, Novi Beograd" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
 </section>
 
 </main>
+
+<!-- Podnožje: ime, adresa (Google Maps) i telefon, isti podaci i linkovi kao u Kontaktu. -->
+<footer class="podnozje">
+  <p class="podnozje__ime">OLA prostor</p>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=44.8081421,20.4278859" data-goatcounter-click="klik-podnozje-mapa" target="_blank" rel="noopener">Bulevar Arsenija Čarnojevića 33</a>
+  <a href="tel:0653351315" data-goatcounter-click="klik-podnozje-telefon">065/335-13-15</a>
+</footer>
 
 <!-- Dugme "Kontakt telefon": otvara/zatvara meni sa izborom; zatvara se na Escape, klik van menija, izlazak fokusa i posle izbora.
      "Kopiraj broj" kopira i javlja "Broj je kopiran". Bez skripte radi kao običan link na #kontakt. -->
@@ -233,7 +247,7 @@
 })();
 
 // Linkovi u gornjoj traci prate stranu: trenutni odeljak dobija aria-current="true". Trenutni je odeljak koji zauzima liniju tik ispod trake;
-// Ideja je deo Početne, tačke 01-04 su deo Prostora, na dnu strane je trenutan Kontakt. Bez skripte ništa nije označeno.
+// Ideja je deo Početne, četiri stavke su deo Prostora, na dnu strane je trenutan Kontakt. Bez skripte ništa nije označeno.
 (() => {
   const root = document.documentElement, nav = document.querySelector(".nav");
   const links = [...document.querySelectorAll(".nav__links a")];
